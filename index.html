@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter</title>
+    <style>
+        body {
+             margin: 0;
+            background: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+        /* .rise is not working for sum reason :shrug: */
+        .sun.rise{
+            opacity: 0.8;
+        }
+        .snow {
+            position: absolute;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            animation: fall 5s linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        .contain {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+        }
+           h1 {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 60px;
+            color: #58a6ff;
+        }
+        .clock {
+            font-size: 6rem;
+            font-weight: 300;
+            margin: 40px 0;
+            font-family: monospace;
+        }
+        /* sun was becomming ellipse lol */
+        /* .sun {
+            width: 500px;
+            height: 500px;
+            margin: 60px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, #ffdd00, #ff9900);
+            opacity: 0;
+    transition: opacity 10s ease, transform 4s ease;
+        } */
+        .sun {
+    position: absolute;
+    width: 50vmax;
+    height: 50vmax;
+    border-radius: 50%;
+/* radial gradients are fun tbh trying it for the first time */
+    background: radial-gradient(circle at center, #ffdd00, #ff9900);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+    transition: opacity 15s ease, transform 15s ease;
+    z-index: -1;
+}
+
+    </style>
+</head>
+<body>
+    <div class="sun" id="sun"></div>
+    <div class="contain">
+        <h1>WINTER SOLSTICE</h1>
+        
+        <div class="clock" id="clock">00:00:00</div>
+        
+        <p>The longest night</p>
+        
+        
+        <div class="c">
+            <span id="x">0</span> seconds into the darkness
+        </div>
+        
+        <p>Every second that passes brings us closer to the light<br>
+        The sun will return</p>
+    </div>
+    <script>
+        function upt() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = h + ':' + m + ':' + s;
+        }
+        setInterval(upt, 1000);
+        upt();
+        let pass = 0;
+        setInterval(() => {
+            pass++;
+            document.getElementById('x').textContent = pass;
+            
+            if (pass === 5) {
+                document.getElementById('sun').classList.add('rise');
+            }
+        }, 1000);
+
+
+        // took help for this
+        for (let i = 0; i < 50; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(snow);
+}
+
+    </script>
+</body>
+</html>
